@@ -50,10 +50,12 @@ Exceptions:
 
 ## Typography
 
+Weights declared: 400 (regular) and 700 (bold) — exactly 2 weights.
+
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
 | Display | 80px | 700 (bold) | 1.0 | TrendIndicator arrow glyph only |
-| Heading | 20px | 600 (semibold) | 1.2 | MarketCard price ARS/USDT |
+| Heading | 20px | 700 (bold) | 1.2 | MarketCard price ARS/USDT |
 | Body | 16px | 400 (regular) | 1.5 | Asesor copy paragraph |
 | Label | 14px | 400 (regular) | 1.4 | Timestamp "Actualizado hace X minutos", DemoToggle label |
 
@@ -113,7 +115,7 @@ Arrow rendered as a single Unicode glyph `↑` / `↓` at 80px bold, not an SVG 
 Layout (top to bottom, centered, single column):
 1. TrendIndicator (centered)
 2. Copy paragraph (body 16px, max-width 340px, centered)
-3. Price heading (`$XX,XXX.XX ARS/USDT`, 20px semibold, accent color)
+3. Price heading (`$XX,XXX.XX ARS/USDT`, 20px bold, accent color)
 4. Timestamp label (`Actualizado hace X minutos`, 14px, `#737373`)
 
 Card dimensions: `max-width: 400px`, `width: 100%`, `padding: 24px`, border-radius `12px`.
