@@ -1,0 +1,76 @@
+/* Container: same width as MarketCard, max-width 400px */
+.container {
+  max-width: 400px;
+  width: 100%;
+  background-color: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 16px 24px;   /* md horizontal, md vertical */
+  box-sizing: border-box;
+}
+
+/* Toggle row: label left, switch right */
+.toggle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  min-height: 44px;     /* WCAG 2.5.5 minimum touch target */
+  gap: 16px;
+}
+
+/* Disabled during in-flight request */
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Label: 14px regular #f5f5f5 */
+.label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #f5f5f5;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Hide native checkbox, use custom track */
+.checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Focus ring on checkbox → show on track (accessibility) */
+.checkbox:focus-visible + .track {
+  outline: 2px solid #22c55e;
+  outline-offset: 2px;
+}
+
+/* Custom switch track: neutral colors only — no green/red per UI-SPEC */
+.track {
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.trackOff {
+  background-color: #404040;
+}
+
+.trackOn {
+  background-color: #606060;
+}
+
+/* Error message below toggle row */
+.error {
+  font-size: 14px;
+  font-weight: 400;
+  color: #737373;
+  margin: 8px 0 0 0;
+}
