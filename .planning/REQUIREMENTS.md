@@ -22,15 +22,15 @@
 
 - [x] **PRED-01**: El backend tiene un adaptador de TimesFM que recibe una serie de precios y retorna `{ trend: "up" | "down", confidence: number, horizon_hours: number }`
 - [x] **PRED-02**: El adaptador de TimesFM está mockeado: genera una respuesta realista basada en la variación del último precio (no llama a ningún endpoint externo)
-- [ ] **PRED-03**: Un cronjob se ejecuta cada 1 hora, obtiene precio de mercado, llama al adaptador TimesFM, y guarda el resultado en Redis
+- [x] **PRED-03**: Un cronjob se ejecuta cada 1 hora, obtiene precio de mercado, llama al adaptador TimesFM, y guarda el resultado en Redis
 - [x] **PRED-04**: El resultado de la predicción persiste en Redis con clave `market:status` y TTL de 2 horas
 
 ### API
 
-- [ ] **API-01**: `GET /api/market-status` retorna `{ trend, confidence, price_ars_usdt, copy, updated_at }` con el estado actual
-- [ ] **API-02**: `GET /api/market-status` retorna el copy adaptado al trend: mensaje de alza o mensaje de corrección
-- [ ] **API-03**: `GET /api/simulate?trend=up|down` fuerza el estado en Redis y retorna el objeto de estado resultante (para QA y demos)
-- [ ] **API-04**: `GET /health` retorna `{ status: "ok", redis: "ok" | "error" }` para verificar el estado del sistema
+- [x] **API-01**: `GET /api/market-status` retorna `{ trend, confidence, price_ars_usdt, copy, updated_at }` con el estado actual
+- [x] **API-02**: `GET /api/market-status` retorna el copy adaptado al trend: mensaje de alza o mensaje de corrección
+- [x] **API-03**: `GET /api/simulate?trend=up|down` fuerza el estado en Redis y retorna el objeto de estado resultante (para QA y demos)
+- [x] **API-04**: `GET /health` retorna `{ status: "ok", redis: "ok" | "error" }` para verificar el estado del sistema
 
 ### Frontend
 
@@ -83,12 +83,12 @@
 | MARKET-03 | Phase 2 | Pending |
 | PRED-01 | Phase 2 | Complete |
 | PRED-02 | Phase 2 | Complete |
-| PRED-03 | Phase 2 | Pending |
+| PRED-03 | Phase 2 | Complete |
 | PRED-04 | Phase 2 | Complete |
-| API-01 | Phase 2 | Pending |
-| API-02 | Phase 2 | Pending |
-| API-03 | Phase 2 | Pending |
-| API-04 | Phase 2 | Pending |
+| API-01 | Phase 2 | Complete |
+| API-02 | Phase 2 | Complete |
+| API-03 | Phase 2 | Complete |
+| API-04 | Phase 2 | Complete |
 | UI-01 | Phase 3 | Pending |
 | UI-02 | Phase 3 | Pending |
 | UI-03 | Phase 3 | Pending |

@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Executing Phase 02
-last_updated: "2026-04-08T17:23:23Z"
+status: Phase 02 Complete - Ready for Phase 03
+last_updated: "2026-04-08T17:29:28Z"
 progress:
   total_phases: 3
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 5
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # Project State
@@ -72,6 +72,12 @@ See: .planning/PROJECT.md (updated 2026-04-08)
   - Commits: 2 (c785c8c, 314e131)
   - Summary: .planning/phases/02-backend-core/02-02-SUMMARY.md
 
+- [x] Plan 02-03: Cronjob Orchestration and Market Status API
+  - Status: COMPLETE (2026-04-08)
+  - Tasks: 3/3 completed
+  - Commits: 3 (fed8ade, 2e93ea4, 327312a)
+  - Summary: .planning/phases/02-backend-core/02-03-SUMMARY.md
+
 ## Completed Requirements
 
 - [x] INFRA-01: El proyecto tiene estructura monorepo
@@ -83,7 +89,12 @@ See: .planning/PROJECT.md (updated 2026-04-08)
 - [x] MARKET-03: Service returns cached price on API failure
 - [x] PRED-01: Adapter receives array of prices and returns trend, confidence, horizon_hours
 - [x] PRED-02: Mock logic based on ±0.5% variation thresholds
+- [x] PRED-03: Cronjob runs hourly (schedule 0 * * * *) and on startup
 - [x] PRED-04: Prediction persists in Redis with 7200s TTL under 'market:status'
+- [x] API-01: GET /api/market-status returns trend, price, copy, timestamp
+- [x] API-02: Copy adapted to trend (UP/DOWN messages)
+- [x] API-03: GET /api/simulate overrides trend for QA/demos
+- [x] API-04: Returns 400 if trend param invalid or missing
 
 ## Decisions
 
@@ -92,10 +103,11 @@ See: .planning/PROJECT.md (updated 2026-04-08)
 - Confidence values hardcoded to 0.85 (strong signal) and 0.3 (weak signal) as spec requires
 - getCachedPrediction returns null on error to allow graceful fallback in cronjob
 - cachePrediction throws on error so cronjob knows when persistence fails
+- [Phase 02-backend-core]: startPredictionJobSchedule() called before app.listen for warm-start; simulate endpoint overrides Redis cache directly for consistency
 
 ## Next Action
 
-Execute Plan 02-03: Cronjob orchestration (market price + prediction + cache update).
+Phase 2 complete. Execute Phase 03 frontend.
 
 ---
-*Last updated: 2026-04-08 after Plan 02-02 completion*
+*Last updated: 2026-04-08 after Plan 02-03 completion*
