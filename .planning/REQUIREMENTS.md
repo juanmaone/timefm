@@ -20,10 +20,10 @@
 
 ### Prediction
 
-- [ ] **PRED-01**: El backend tiene un adaptador de TimesFM que recibe una serie de precios y retorna `{ trend: "up" | "down", confidence: number, horizon_hours: number }`
-- [ ] **PRED-02**: El adaptador de TimesFM está mockeado: genera una respuesta realista basada en la variación del último precio (no llama a ningún endpoint externo)
+- [x] **PRED-01**: El backend tiene un adaptador de TimesFM que recibe una serie de precios y retorna `{ trend: "up" | "down", confidence: number, horizon_hours: number }`
+- [x] **PRED-02**: El adaptador de TimesFM está mockeado: genera una respuesta realista basada en la variación del último precio (no llama a ningún endpoint externo)
 - [ ] **PRED-03**: Un cronjob se ejecuta cada 1 hora, obtiene precio de mercado, llama al adaptador TimesFM, y guarda el resultado en Redis
-- [ ] **PRED-04**: El resultado de la predicción persiste en Redis con clave `market:status` y TTL de 2 horas
+- [x] **PRED-04**: El resultado de la predicción persiste en Redis con clave `market:status` y TTL de 2 horas
 
 ### API
 
@@ -81,10 +81,10 @@
 | MARKET-01 | Phase 2 | Pending |
 | MARKET-02 | Phase 2 | Pending |
 | MARKET-03 | Phase 2 | Pending |
-| PRED-01 | Phase 2 | Pending |
-| PRED-02 | Phase 2 | Pending |
+| PRED-01 | Phase 2 | Complete |
+| PRED-02 | Phase 2 | Complete |
 | PRED-03 | Phase 2 | Pending |
-| PRED-04 | Phase 2 | Pending |
+| PRED-04 | Phase 2 | Complete |
 | API-01 | Phase 2 | Pending |
 | API-02 | Phase 2 | Pending |
 | API-03 | Phase 2 | Pending |
