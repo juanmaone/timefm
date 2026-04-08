@@ -133,11 +133,18 @@ Phase 3 → Frontend           (React UI, indicadores, toggle demo)
 | 1.1 | Estructura del monorepo y configuración TypeScript | ✓ Complete | 2026-04-08 |
 | 1.2 | Docker Compose y endpoint de health | Pending | — |
 
-### Phase 2 & 3
+### Phase 2: Backend Core
+
+| Plan | Goal | Status | Completion |
+|------|------|--------|------------|
+| 2.1 | Servicio de precio de mercado | ✓ Complete | 2026-04-08 |
+| 2.2 | Adaptador TimesFM mock y lógica de predicción | ✓ Complete | 2026-04-08 |
+| 2.3 | Cronjob y endpoints API | Pending | — |
+
+### Phase 3: Frontend
 
 | Phase | Deliverable | Status |
 |-------|-------------|--------|
-| Phase 2 | Backend completo con cronjob + API REST | Pending |
 | Phase 3 | Frontend React con UI del asesor | Pending |
 
 ## Dependencies

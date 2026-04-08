@@ -14,16 +14,16 @@
 
 ### Market Data
 
-- [x] **MARKET-01**: El backend tiene un servicio que consulta el precio ARS/USDT desde una API pública (CryptoMKT o Binance P2P)
-- [x] **MARKET-02**: El precio obtenido se almacena en Redis con TTL de 1 hora
-- [x] **MARKET-03**: Si la API pública falla, el servicio retorna el último precio cacheado en Redis
+- [ ] **MARKET-01**: El backend tiene un servicio que consulta el precio ARS/USDT desde una API pública (CryptoMKT o Binance P2P)
+- [ ] **MARKET-02**: El precio obtenido se almacena en Redis con TTL de 1 hora
+- [ ] **MARKET-03**: Si la API pública falla, el servicio retorna el último precio cacheado en Redis
 
 ### Prediction
 
-- [ ] **PRED-01**: El backend tiene un adaptador de TimesFM que recibe una serie de precios y retorna `{ trend: "up" | "down", confidence: number, horizon_hours: number }`
-- [ ] **PRED-02**: El adaptador de TimesFM está mockeado: genera una respuesta realista basada en la variación del último precio (no llama a ningún endpoint externo)
+- [x] **PRED-01**: El backend tiene un adaptador de TimesFM que recibe una serie de precios y retorna `{ trend: "up" | "down", confidence: number, horizon_hours: number }`
+- [x] **PRED-02**: El adaptador de TimesFM está mockeado: genera una respuesta realista basada en la variación del último precio (no llama a ningún endpoint externo)
 - [ ] **PRED-03**: Un cronjob se ejecuta cada 1 hora, obtiene precio de mercado, llama al adaptador TimesFM, y guarda el resultado en Redis
-- [ ] **PRED-04**: El resultado de la predicción persiste en Redis con clave `market:status` y TTL de 2 horas
+- [x] **PRED-04**: El resultado de la predicción persiste en Redis con clave `market:status` y TTL de 2 horas
 
 ### API
 
@@ -78,13 +78,13 @@
 | INFRA-02 | Phase 1 | Pending | 1.2 |
 | INFRA-03 | Phase 1 | Complete | 1.1 |
 | INFRA-04 | Phase 1 | Complete | 1.1 |
-| MARKET-01 | Phase 2 | Complete |
-| MARKET-02 | Phase 2 | Complete |
-| MARKET-03 | Phase 2 | Complete |
-| PRED-01 | Phase 2 | Pending |
-| PRED-02 | Phase 2 | Pending |
+| MARKET-01 | Phase 2 | Pending |
+| MARKET-02 | Phase 2 | Pending |
+| MARKET-03 | Phase 2 | Pending |
+| PRED-01 | Phase 2 | Complete |
+| PRED-02 | Phase 2 | Complete |
 | PRED-03 | Phase 2 | Pending |
-| PRED-04 | Phase 2 | Pending |
+| PRED-04 | Phase 2 | Complete |
 | API-01 | Phase 2 | Pending |
 | API-02 | Phase 2 | Pending |
 | API-03 | Phase 2 | Pending |

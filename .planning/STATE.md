@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Executing Phase 02
-last_updated: "2026-04-08T17:30:00.000Z"
+last_updated: "2026-04-08T17:23:23Z"
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 5
-  completed_plans: 3
+  completed_plans: 4
 ---
 
 # Project State
@@ -66,9 +66,36 @@ See: .planning/PROJECT.md (updated 2026-04-08)
 - CryptoMKT ticker v3 API returns map keyed by symbol (not nested .data), access via response.data['USDTARS'].last
 - MarketPriceError extends Error to carry per-source error context for debugging
 
+- [x] Plan 02-02: TimesFM Adapter and Prediction Cache
+  - Status: COMPLETE (2026-04-08)
+  - Tasks: 2/2 completed
+  - Commits: 2 (c785c8c, 314e131)
+  - Summary: .planning/phases/02-backend-core/02-02-SUMMARY.md
+
+## Completed Requirements
+
+- [x] INFRA-01: El proyecto tiene estructura monorepo
+- [x] INFRA-02: Backend y Redis se pueden orquestar con docker-compose
+- [x] INFRA-03: El backend compila TypeScript sin errores
+- [x] INFRA-04: GET /health verifica conexión Redis
+- [x] MARKET-01: Service queries CryptoMKT API for ARS/USDT price
+- [x] MARKET-02: Price cached in Redis with 3600s TTL under 'market:price' key
+- [x] MARKET-03: Service returns cached price on API failure
+- [x] PRED-01: Adapter receives array of prices and returns trend, confidence, horizon_hours
+- [x] PRED-02: Mock logic based on ±0.5% variation thresholds
+- [x] PRED-04: Prediction persists in Redis with 7200s TTL under 'market:status'
+
+## Decisions
+
+- CryptoMKT ticker v3 API returns map keyed by symbol (not nested .data), access via response.data['USDTARS'].last
+- MarketPriceError extends Error to carry per-source error context for debugging
+- Confidence values hardcoded to 0.85 (strong signal) and 0.3 (weak signal) as spec requires
+- getCachedPrediction returns null on error to allow graceful fallback in cronjob
+- cachePrediction throws on error so cronjob knows when persistence fails
+
 ## Next Action
 
-Execute Plan 02-02: Prediction job (TimesFM mock + cron).
+Execute Plan 02-03: Cronjob orchestration (market price + prediction + cache update).
 
 ---
-*Last updated: 2026-04-08 after Plan 02-01 completion*
+*Last updated: 2026-04-08 after Plan 02-02 completion*
