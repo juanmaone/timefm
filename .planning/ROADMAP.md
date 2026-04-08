@@ -101,10 +101,10 @@ Phase 3 → Frontend           (React UI, indicadores, toggle demo)
 
 **Requirements covered:** UI-01, UI-02, UI-03, UI-04, UI-05
 
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
-- [ ] 03-01-PLAN.md — Vite scaffold, API service, useMarketStatus polling hook
+- [x] 03-01-PLAN.md — Vite scaffold, API service, useMarketStatus polling hook
 - [ ] 03-02-PLAN.md — TrendIndicator, MarketCard, DemoToggle components and App assembly
 
 ### Plans

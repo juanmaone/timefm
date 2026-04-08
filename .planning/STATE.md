@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-last_updated: "2026-04-08T17:34:03.327Z"
+status: Executing Phase 03
+last_updated: "2026-04-08T16:42:00Z"
 progress:
   total_phases: 3
   completed_phases: 2
-  total_plans: 5
-  completed_plans: 5
+  total_plans: 7
+  completed_plans: 6
 ---
 
 # Project State
@@ -18,7 +18,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-08)
 
 **Core value:** El usuario abre la app y en segundos sabe si conviene comprar dólar cripto ahora o esperar.
-**Current focus:** Phase 02 — backend-core
+**Current focus:** Phase 03 — frontend
 
 ## Completed Work
 
@@ -105,9 +105,27 @@ See: .planning/PROJECT.md (updated 2026-04-08)
 - cachePrediction throws on error so cronjob knows when persistence fails
 - [Phase 02-backend-core]: startPredictionJobSchedule() called before app.listen for warm-start; simulate endpoint overrides Redis cache directly for consistency
 
+### Phase 3 Progress
+
+- [x] Plan 03-01: Frontend Scaffold and Data Layer
+  - Status: COMPLETE (2026-04-08)
+  - Tasks: 3/3 completed
+  - Commits: 4 (b4a7266, 6633555, 11acdbe, 0a2a3bb)
+  - Summary: .planning/phases/03-frontend/03-01-SUMMARY.md
+
+## Completed Requirements
+
+- [x] UI-05: useMarketStatus hook polls /api/market-status every 60 seconds
+
+## Decisions
+
+- Vite scaffold generated React 19 + Vite 8 (newer than plan examples) — accepted, fully compatible
+- Named internal fetch function `doFetch` to avoid shadowing global fetch built-in
+- package-lock.json committed for reproducible installs
+
 ## Next Action
 
-Phase 2 complete. Execute Phase 03 frontend.
+Execute Plan 03-02: UI Components (MarketCard, TrendIndicator, DemoToggle).
 
 ---
-*Last updated: 2026-04-08 after Plan 02-03 completion*
+*Last updated: 2026-04-08 after Plan 03-01 completion*

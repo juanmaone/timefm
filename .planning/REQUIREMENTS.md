@@ -38,7 +38,7 @@
 - [ ] **UI-02**: La app muestra el copy correspondiente al trend debajo del indicador
 - [ ] **UI-03**: La app muestra el precio actual ARS/USDT y el timestamp de la última actualización
 - [ ] **UI-04**: La app tiene un toggle "Modo Demo" que alterna el estado entre UP y DOWN usando el endpoint `/api/simulate`
-- [ ] **UI-05**: La UI hace polling al endpoint `/api/market-status` cada 60 segundos para refrescar el estado
+- [x] **UI-05**: La UI hace polling al endpoint `/api/market-status` cada 60 segundos para refrescar el estado
 
 ## v2 Requirements
 
@@ -93,7 +93,7 @@
 | UI-02 | Phase 3 | Pending |
 | UI-03 | Phase 3 | Pending |
 | UI-04 | Phase 3 | Pending |
-| UI-05 | Phase 3 | Pending |
+| UI-05 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 20 total
