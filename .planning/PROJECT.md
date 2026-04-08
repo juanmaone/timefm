@@ -12,18 +12,17 @@ El usuario abre la app y en segundos sabe si conviene comprar dólar cripto ahor
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Cronjob cada 1 hora que obtiene precio ARS/USDT desde API pública (CryptoMKT / Binance P2P) y llama al adaptador de TimesFM para generar predicción de tendencia (ventana 12-24 h) — Validated in Phase 02: backend-core
+- [x] Respuesta de TimesFM mockeada con estructura real (trend: "up" | "down", confidence: number, timestamp) — Validated in Phase 02: backend-core
+- [x] Redis cachea el resultado de la predicción entre ejecuciones del cronjob — Validated in Phase 02: backend-core
+- [x] Endpoint GET /api/market-status devuelve el estado actual (trend + precio + timestamp + copy sugerido) — Validated in Phase 02: backend-core
+- [x] Endpoint GET /api/simulate?trend=up|down permite forzar el estado para testing/QA — Validated in Phase 02: backend-core
+- [x] Proyecto levanta con un único `docker-compose up` (backend Node.js/TS + Redis) — Validated in Phase 01: foundation
 
 ### Active
 
-- [ ] Cronjob cada 1 hora que obtiene precio ARS/USDT desde API pública (CryptoMKT / Binance P2P) y llama al adaptador de TimesFM para generar predicción de tendencia (ventana 12-24 h)
-- [ ] Respuesta de TimesFM mockeada con estructura real (trend: "up" | "down", confidence: number, timestamp)
-- [ ] Redis cachea el resultado de la predicción entre ejecuciones del cronjob
-- [ ] Endpoint GET /api/market-status devuelve el estado actual (trend + precio + timestamp + copy sugerido)
-- [ ] Endpoint GET /api/simulate?trend=up|down permite forzar el estado para testing/QA
 - [ ] Frontend React + Vite muestra indicador visual (flecha / termómetro) + copy adaptado al trend
 - [ ] Toggle en el frontend para alternar entre estados UP y DOWN en modo demo
-- [ ] Proyecto levanta con un único `docker-compose up` (backend Node.js/TS + Redis)
 
 ### Out of Scope
 
@@ -53,10 +52,11 @@ El usuario abre la app y en segundos sabe si conviene comprar dólar cripto ahor
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Mockear TimesFM | Integración real requiere infra ML separada; el demo demuestra el flujo completo sin esa dependencia | — Pending |
-| Redis como cache de predicciones | Evita llamar al modelo en cada request; el cronjob es la única fuente de escritura | — Pending |
-| Endpoint /api/simulate para override | Permite QA y demos en vivo sin depender del estado real del mercado | — Pending |
-| React + Vite (no Next.js) | Máxima simplicidad para un demo; no se necesita SSR | — Pending |
+| Mockear TimesFM | Integración real requiere infra ML separada; el demo demuestra el flujo completo sin esa dependencia | Implemented: ±0.5% threshold logic, confidence 0.85/0.3 |
+| Redis como cache de predicciones | Evita llamar al modelo en cada request; el cronjob es la única fuente de escritura | Implemented: `market:status` key, 7200s TTL |
+| Endpoint /api/simulate para override | Permite QA y demos en vivo sin depender del estado real del mercado | Implemented: GET /api/simulate?trend=up\|down |
+| React + Vite (no Next.js) | Máxima simplicidad para un demo; no se necesita SSR | — Pending Phase 3 |
+| CryptoMKT como fuente primaria de precio | API pública gratuita; respuesta en map keyed by `USDTARS`, no nested data | Implemented with Binance P2P as fallback |
 
 ## Evolution
 
@@ -70,4 +70,7 @@ Este documento evoluciona en cada transición de fase y milestone.
 5. ¿"What This Is" sigue siendo preciso? → Actualizar si hay drift
 
 ---
-*Last updated: 2026-04-08 after initialization*
+**Current state:** Phase 02 complete — backend fully wired. Cronjob, prediction engine, Redis cache, and REST API all operational. Phase 03 (frontend) is the final remaining work.
+
+---
+*Last updated: 2026-04-08 after Phase 02: backend-core completion*
