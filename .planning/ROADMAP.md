@@ -101,6 +101,12 @@ Phase 3 → Frontend           (React UI, indicadores, toggle demo)
 
 **Requirements covered:** UI-01, UI-02, UI-03, UI-04, UI-05
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Vite scaffold, API service, useMarketStatus polling hook
+- [ ] 03-02-PLAN.md — TrendIndicator, MarketCard, DemoToggle components and App assembly
+
 ### Plans
 
 #### Plan 3.1 — Setup React + Vite y componente raíz
@@ -139,13 +145,14 @@ Phase 3 → Frontend           (React UI, indicadores, toggle demo)
 |------|------|--------|------------|
 | 2.1 | Servicio de precio de mercado | ✓ Complete | 2026-04-08 |
 | 2.2 | Adaptador TimesFM mock y lógica de predicción | ✓ Complete | 2026-04-08 |
-| 2.3 | Cronjob y endpoints API | Pending | — |
+| 2.3 | Cronjob y endpoints API | ✓ Complete | 2026-04-08 |
 
 ### Phase 3: Frontend
 
-| Phase | Deliverable | Status |
-|-------|-------------|--------|
-| Phase 3 | Frontend React con UI del asesor | Pending |
+| Plan | Goal | Status | Completion |
+|------|------|--------|------------|
+| 3.1 | Vite scaffold, API service, useMarketStatus hook | Pending | — |
+| 3.2 | TrendIndicator, MarketCard, DemoToggle, App assembly | Pending | — |
 
 ## Dependencies
 
@@ -156,4 +163,4 @@ Phase 2 → Phase 3 (frontend necesita API funcionando)
 
 ---
 *Roadmap created: 2026-04-08*
-*Last updated: 2026-04-08 after initial creation*
+*Last updated: 2026-04-08 after Phase 3 planning*
