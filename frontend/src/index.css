@@ -1,0 +1,8 @@
+/* Global reset — component styles use CSS Modules */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
