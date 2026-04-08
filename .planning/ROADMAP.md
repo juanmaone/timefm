@@ -124,11 +124,19 @@ Phase 3 → Frontend           (React UI, indicadores, toggle demo)
 
 ---
 
-## Milestones
+## Plan Progress
+
+### Phase 1: Foundation
+
+| Plan | Goal | Status | Completion |
+|------|------|--------|------------|
+| 1.1 | Estructura del monorepo y configuración TypeScript | ✓ Complete | 2026-04-08 |
+| 1.2 | Docker Compose y endpoint de health | Pending | — |
+
+### Phase 2 & 3
 
 | Phase | Deliverable | Status |
 |-------|-------------|--------|
-| Phase 1 | Monorepo + Docker + Health endpoint | Pending |
 | Phase 2 | Backend completo con cronjob + API REST | Pending |
 | Phase 3 | Frontend React con UI del asesor | Pending |
 

@@ -7,10 +7,10 @@
 
 ### Infrastructure
 
-- [ ] **INFRA-01**: El proyecto tiene estructura monorepo con `/backend` (Node.js/TS) y `/frontend` (React/Vite)
+- [x] **INFRA-01**: El proyecto tiene estructura monorepo con `/backend` (Node.js/TS) y `/frontend` (React/Vite) ✓ Plan 1.1
 - [ ] **INFRA-02**: Un `docker-compose.yml` en la raíz levanta backend + Redis con `docker-compose up`
-- [ ] **INFRA-03**: El backend compila y ejecuta TypeScript sin errores
-- [ ] **INFRA-04**: Redis está accesible desde el backend como servicio de cache
+- [x] **INFRA-03**: El backend compila y ejecuta TypeScript sin errores ✓ Plan 1.1
+- [x] **INFRA-04**: Redis está accesible desde el backend como servicio de cache ✓ Plan 1.1
 
 ### Market Data
 
@@ -72,12 +72,12 @@
 
 ## Traceability
 
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| INFRA-01 | Phase 1 | Pending |
-| INFRA-02 | Phase 1 | Pending |
-| INFRA-03 | Phase 1 | Pending |
-| INFRA-04 | Phase 1 | Pending |
+| Requirement | Phase | Status | Plan |
+|-------------|-------|--------|------|
+| INFRA-01 | Phase 1 | Complete | 1.1 |
+| INFRA-02 | Phase 1 | Pending | 1.2 |
+| INFRA-03 | Phase 1 | Complete | 1.1 |
+| INFRA-04 | Phase 1 | Complete | 1.1 |
 | MARKET-01 | Phase 2 | Pending |
 | MARKET-02 | Phase 2 | Pending |
 | MARKET-03 | Phase 2 | Pending |
