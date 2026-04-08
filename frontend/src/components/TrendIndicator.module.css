@@ -1,0 +1,38 @@
+/* Display: 80px bold glyph per UI-SPEC Typography table */
+.arrow {
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* UP state: green, translateY pulse upward */
+.up {
+  color: #22c55e;
+  animation: pulseUp 1.5s ease-in-out infinite alternate;
+}
+
+/* DOWN state: red, translateY pulse downward */
+.down {
+  color: #ef4444;
+  animation: pulseDown 1.5s ease-in-out infinite alternate;
+}
+
+/* Loading state: gray static dash */
+.loading {
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.0;
+  color: #737373;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@keyframes pulseUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-4px); }
+}
+
+@keyframes pulseDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(4px); }
+}
