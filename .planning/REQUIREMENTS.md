@@ -14,9 +14,9 @@
 
 ### Market Data
 
-- [ ] **MARKET-01**: El backend tiene un servicio que consulta el precio ARS/USDT desde una API pública (CryptoMKT o Binance P2P)
-- [ ] **MARKET-02**: El precio obtenido se almacena en Redis con TTL de 1 hora
-- [ ] **MARKET-03**: Si la API pública falla, el servicio retorna el último precio cacheado en Redis
+- [x] **MARKET-01**: El backend tiene un servicio que consulta el precio ARS/USDT desde una API pública (CryptoMKT o Binance P2P)
+- [x] **MARKET-02**: El precio obtenido se almacena en Redis con TTL de 1 hora
+- [x] **MARKET-03**: Si la API pública falla, el servicio retorna el último precio cacheado en Redis
 
 ### Prediction
 
@@ -78,9 +78,9 @@
 | INFRA-02 | Phase 1 | Pending | 1.2 |
 | INFRA-03 | Phase 1 | Complete | 1.1 |
 | INFRA-04 | Phase 1 | Complete | 1.1 |
-| MARKET-01 | Phase 2 | Pending |
-| MARKET-02 | Phase 2 | Pending |
-| MARKET-03 | Phase 2 | Pending |
+| MARKET-01 | Phase 2 | Complete |
+| MARKET-02 | Phase 2 | Complete |
+| MARKET-03 | Phase 2 | Complete |
 | PRED-01 | Phase 2 | Pending |
 | PRED-02 | Phase 2 | Pending |
 | PRED-03 | Phase 2 | Pending |
