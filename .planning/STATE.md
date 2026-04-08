@@ -31,17 +31,22 @@ See: .planning/PROJECT.md (updated 2026-04-08)
   - Commits: 4 (e033655, df6830b, bbb8ba3, 9da44ba)
   - Summary: .planning/phases/01-foundation/01-01-SUMMARY.md
 
-- [ ] Plan 01-02: Docker Compose and Health Endpoint
-  - Status: PENDING
+- [x] Plan 01-02: Docker Compose and Health Endpoint
+  - Status: COMPLETE (2026-04-08)
+  - Tasks: 6/6 completed
+  - Commits: 5 (349a78e, f549300, a6eae97, 19fc402, 5d3ec21)
+  - Summary: .planning/phases/01-foundation/01-02-SUMMARY.md
 
 ## Completed Requirements
 
 - [x] INFRA-01: El proyecto tiene estructura monorepo
+- [x] INFRA-02: Backend y Redis se pueden orquestar con docker-compose
 - [x] INFRA-03: El backend compila TypeScript sin errores
+- [x] INFRA-04: GET /health verifica conexión Redis
 
 ## Next Action
 
-Execute Plan 01-02: Docker Compose setup and multi-stage build configuration.
+Execute Plan 02-01: Frontend setup with React + Vite.
 
 ---
-*Last updated: 2026-04-08 after Plan 01-01 completion*
+*Last updated: 2026-04-08 after Plan 01-02 completion*
