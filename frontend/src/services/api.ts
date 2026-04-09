@@ -1,4 +1,4 @@
-import type { MarketStatus } from '../types/market';
+import type { MarketStatus, PriceHistoryResponse } from '../types/market';
 
 /**
  * Fetches current market status from backend.
@@ -10,6 +10,17 @@ export async function fetchMarketStatus(): Promise<MarketStatus> {
     throw new Error(`Failed to fetch market status: ${res.status} ${res.statusText}`);
   }
   return res.json() as Promise<MarketStatus>;
+}
+
+/**
+ * Fetches last 6h of price history + 60-minute projection from backend.
+ */
+export async function fetchPriceHistory(): Promise<PriceHistoryResponse> {
+  const res = await fetch('/api/price-history');
+  if (!res.ok) {
+    throw new Error(`Failed to fetch price history: ${res.status} ${res.statusText}`);
+  }
+  return res.json() as Promise<PriceHistoryResponse>;
 }
 
 /**

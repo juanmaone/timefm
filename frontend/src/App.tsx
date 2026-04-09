@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MarketCard } from './components/MarketCard';
 import { DemoToggle } from './components/DemoToggle';
+import { PriceChart } from './components/PriceChart';
 import { useMarketStatus } from './hooks/useMarketStatus';
 import type { MarketStatus } from './types/market';
 import styles from './App.module.css';
@@ -26,6 +27,7 @@ function App() {
         loading={loading}
         error={error}
       />
+      <PriceChart />
       <DemoToggle onSimulated={(status) => setOverrideData(status)} />
     </main>
   );

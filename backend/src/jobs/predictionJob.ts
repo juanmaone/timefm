@@ -1,18 +1,23 @@
 import cron from 'node-cron';
 import { getMarketPrice } from '../services/marketPrice.js';
-import { generatePrediction } from '../services/timefmAdapter.js';
+import { analyzeAndProject } from '../services/timefmAdapter.js';
 import { cachePrediction, getCachedPrediction } from '../services/predictionCache.js';
+import { pushPricePoint, getPriceHistory } from '../services/priceHistory.js';
 import type { CachedStatus } from '../services/predictionCache.js';
 
-// Copy strings (exact from spec)
+// Copy strings
 const COPY_UP =
   'El dólar cripto está en alza. Históricamente, este es un buen momento para refugiar tus pesos.';
 const COPY_DOWN =
   'El mercado está corrigiendo a la baja. Quizás te convenga esperar unas horas para conseguir un mejor precio.';
 
+// Minimum history points needed for full analysis
+const MIN_HISTORY_FOR_ANALYSIS = 10;
+// How many recent points to feed to the analyzer (last ~2 hours)
+const ANALYSIS_WINDOW = 120;
+
 /**
- * Main prediction job: fetch price, generate prediction, cache result.
- * This is called both on-demand (startup) and via cron schedule.
+ * Main prediction job: fetch price, store in history, run TimeFM analysis, cache result.
  */
 export async function runPredictionJob(): Promise<void> {
   const jobStartTime = new Date();
@@ -29,66 +34,53 @@ export async function runPredictionJob(): Promise<void> {
       console.error(
         `[PredictionJob] Failed to fetch market price: ${error instanceof Error ? error.message : 'unknown error'}`
       );
-      // Don't crash on API failure — wait for next scheduled run
       return;
     }
 
-    // Step 2: Get previous price from cache for variation calculation
-    let previousPrice = currentPrice;
-    try {
-      const cached = await getCachedPrediction();
-      if (cached && cached.price_ars_usdt) {
-        previousPrice = cached.price_ars_usdt;
-        console.log(`[PredictionJob] Previous cached price: ${previousPrice} ARS/USDT`);
-      } else {
-        console.log(`[PredictionJob] No previous cached price, using current as baseline`);
-      }
-    } catch (error) {
-      console.warn(
-        `[PredictionJob] Could not retrieve previous price: ${error instanceof Error ? error.message : 'unknown'}, using current`
-      );
-    }
+    // Step 2: Push to history list
+    await pushPricePoint(currentPrice);
 
-    // Step 3: Generate prediction based on price variation
-    let prediction;
-    try {
-      prediction = generatePrediction(currentPrice, previousPrice);
+    // Step 3: Load recent history window for analysis
+    const history = await getPriceHistory(ANALYSIS_WINDOW);
+    const prices = history.map((p) => p.price);
+
+    let trend: 'up' | 'down';
+    let confidence: number;
+
+    if (prices.length >= MIN_HISTORY_FOR_ANALYSIS) {
+      // Full TimeFM-style analysis
+      const result = analyzeAndProject(prices, 60);
+      trend = result.trend;
+      confidence = result.confidence;
       console.log(
-        `[PredictionJob] Prediction generated: trend=${prediction.trend}, confidence=${prediction.confidence}`
+        `[PredictionJob] TimeFM analysis: trend=${trend}, confidence=${confidence}, window=${prices.length}pts`
       );
-    } catch (error) {
-      console.error(
-        `[PredictionJob] Prediction generation failed: ${error instanceof Error ? error.message : 'unknown error'}`
-      );
-      return;
+    } else {
+      // Fallback: simple two-point comparison
+      const prevCached = await getCachedPrediction();
+      const previousPrice = prevCached?.price_ars_usdt ?? currentPrice;
+      const variation = (currentPrice - previousPrice) / previousPrice;
+      trend = variation >= 0 ? 'up' : 'down';
+      confidence = 0.3;
+      console.log(`[PredictionJob] Fallback (insufficient history): trend=${trend}`);
     }
 
-    // Step 4: Build full status object with copy
-    const copy = prediction.trend === 'up' ? COPY_UP : COPY_DOWN;
+    // Step 4: Build and cache status
+    const copy = trend === 'up' ? COPY_UP : COPY_DOWN;
     const timestamp = new Date().toISOString();
 
     const status: CachedStatus = {
-      trend: prediction.trend,
-      confidence: prediction.confidence,
+      trend,
+      confidence,
       price_ars_usdt: currentPrice,
       timestamp,
       copy,
       updated_at: timestamp,
     };
 
-    // Step 5: Cache the status
-    try {
-      await cachePrediction(status);
-      console.log(`[PredictionJob] Prediction cached successfully`);
-    } catch (error) {
-      console.error(
-        `[PredictionJob] Failed to cache prediction: ${error instanceof Error ? error.message : 'unknown error'}`
-      );
-      // Log but don't crash — demo doesn't require persistence guarantees
-    }
+    await cachePrediction(status);
 
-    const jobEndTime = new Date();
-    const duration = jobEndTime.getTime() - jobStartTime.getTime();
+    const duration = Date.now() - jobStartTime.getTime();
     console.log(`[PredictionJob] Completed in ${duration}ms`);
   } catch (error) {
     console.error(
@@ -98,24 +90,21 @@ export async function runPredictionJob(): Promise<void> {
 }
 
 /**
- * Start the prediction job scheduler.
- * Runs immediately on startup, then schedules cron job for every hour.
- *
- * Schedule: "0 * * * *" = every hour at minute 0
+ * Starts the prediction scheduler.
+ * Runs immediately on startup, then every minute.
  */
 export function startPredictionJobSchedule(): void {
   console.log('[PredictionJob] Initializing prediction job scheduler');
 
-  // Run immediately (warm start)
+  // Warm start
   runPredictionJob().catch((error) => {
     console.error(
       `[PredictionJob] Startup run failed: ${error instanceof Error ? error.message : 'unknown'}`
     );
   });
 
-  // Schedule hourly execution
-  cron.schedule('0 * * * *', () => {
-    console.log('[PredictionJob] Cron triggered, starting scheduled job');
+  // Every minute
+  cron.schedule('* * * * *', () => {
     runPredictionJob().catch((error) => {
       console.error(
         `[PredictionJob] Scheduled run failed: ${error instanceof Error ? error.message : 'unknown'}`
@@ -123,5 +112,5 @@ export function startPredictionJobSchedule(): void {
     });
   });
 
-  console.log('[PredictionJob] Scheduler started: will run at top of every hour');
+  console.log('[PredictionJob] Scheduler started: will run every minute');
 }

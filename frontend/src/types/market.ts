@@ -18,3 +18,18 @@ export interface MarketStatusState {
   loading: boolean;
   error: string | null;
 }
+
+/** Single price point in the historical series */
+export interface PricePoint {
+  price: number;
+  timestamp: string; // ISO 8601
+}
+
+/** Response from GET /api/price-history */
+export interface PriceHistoryResponse {
+  history: PricePoint[];       // last 6h, oldest → newest
+  projections: PricePoint[];   // next 60 minutes
+  trend: 'up' | 'down';
+  confidence: number;
+  totalStored: number;
+}

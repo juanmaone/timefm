@@ -54,7 +54,10 @@ export async function getMarketPrice(): Promise<number> {
       timeout: REQUEST_TIMEOUT,
     });
 
-    const tickerData = response.data['USDTARS'];
+    // When querying a specific symbol the API may return the ticker directly
+    // (flat object) or wrapped under the symbol key (keyed object).
+    const tickerData: CryptoMktTickerData =
+      response.data['USDTARS'] ?? (response.data as unknown as CryptoMktTickerData);
     if (!tickerData || !tickerData.last) {
       throw new Error('Unexpected response format: missing USDTARS.last field');
     }
